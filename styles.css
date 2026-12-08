@@ -1,0 +1,228 @@
+:root {
+    --pale-blue: hsl(225, 100%, 94%);
+    --bright-blue: hsl(245, 75%, 52%);
+    --bright-blue-hover: hsl(245, 75%, 64%);
+    --very-pale-blue: hsl(225, 100%, 98%);
+    --desaturated-blue: hsl(224, 23%, 55%);
+    --dark-blue: hsl(223, 47%, 23%);
+    --white: hsl(0, 0%, 100%);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Red Hat Display", sans-serif;
+    font-size: 16px;
+    background-color: var(--pale-blue);
+    background-image: url("images/pattern-background-desktop.svg");
+    background-repeat: no-repeat;
+    background-size: 100% auto;
+    background-position: top center;
+}
+
+.main {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 24px;
+    gap: 40px;
+}
+
+/* ---------- Card ---------- */
+.container {
+    width: 100%;
+    max-width: 450px;
+    background-color: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px -20px hsla(245, 75%, 52%, 0.2);
+}
+
+.hero-img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.content {
+    padding: 44px 48px 48px;
+    text-align: center;
+}
+
+.heading {
+    color: var(--dark-blue);
+    font-size: 28px;
+    font-weight: 900;
+    margin-bottom: 20px;
+}
+
+.summary-para {
+    color: var(--desaturated-blue);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+/* ---------- Plan ---------- */
+.plan {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background-color: var(--very-pale-blue);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 28px;
+}
+
+.plan-info {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.plan-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+}
+
+.plan-text {
+    text-align: left;
+}
+
+.plan-name {
+    color: var(--dark-blue);
+    font-size: 16px;
+    font-weight: 900;
+    margin-bottom: 2px;
+}
+
+.plan-price {
+    color: var(--desaturated-blue);
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.change-link a {
+    color: var(--bright-blue);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: underline;
+    transition: color 0.2s ease;
+}
+
+.change-link a:hover,
+.change-link a:focus-visible {
+    color: var(--bright-blue-hover);
+    text-decoration: none;
+}
+
+/* ---------- Buttons ---------- */
+.proceed-btn,
+.cancel-order {
+    display: block;
+    width: 100%;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.proceed-btn {
+    background-color: var(--bright-blue);
+    color: var(--white);
+    padding: 16px;
+    border-radius: 12px;
+    box-shadow: 0 18px 25px -8px hsla(245, 75%, 52%, 0.4);
+    margin-bottom: 24px;
+}
+
+.proceed-btn:hover,
+.proceed-btn:focus-visible {
+    background-color: var(--bright-blue-hover);
+}
+
+.cancel-order {
+    background: none;
+    color: var(--desaturated-blue);
+    padding: 4px;
+}
+
+.cancel-order:hover,
+.cancel-order:focus-visible {
+    color: var(--dark-blue);
+}
+
+.proceed-btn:focus-visible,
+.cancel-order:focus-visible,
+.change-link a:focus-visible,
+.attribution a:focus-visible {
+    outline: 2px solid var(--dark-blue);
+    outline-offset: 3px;
+}
+
+/* ---------- Footer ---------- */
+.attribution {
+    font-size: 12px;
+    color: var(--dark-blue);
+    text-align: center;
+}
+
+.attribution a {
+    color: var(--bright-blue);
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 450px) {
+    body {
+        background-image: url("images/pattern-background-mobile.svg");
+    }
+
+    .main {
+        padding: 40px 20px;
+        gap: 32px;
+    }
+
+    .content {
+        padding: 32px 24px;
+    }
+
+    .heading {
+        font-size: 22px;
+        margin-bottom: 16px;
+    }
+
+    .summary-para {
+        font-size: 15px;
+    }
+
+    .plan {
+        padding: 16px;
+    }
+
+    .plan-info {
+        gap: 12px;
+    }
+
+    .plan-name,
+    .plan-price {
+        font-size: 14px;
+    }
+
+    .change-link a {
+        font-size: 13px;
+    }
+}
